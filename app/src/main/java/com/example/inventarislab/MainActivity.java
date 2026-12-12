@@ -178,57 +178,16 @@ public class MainActivity extends AppCompatActivity {
             progressBar.setVisibility(View.VISIBLE);
         }
 
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, ApiConfig.URL_READ,
-                response -> {
-                    progressBar.setVisibility(View.GONE);
-                    swipeRefresh.setRefreshing(false);
-                    try {
-                        JSONObject jsonObject = new JSONObject(response);
-                        boolean success = jsonObject.optBoolean("success", false);
-                        if (success) {
-                            JSONArray dataArray = jsonObject.optJSONArray("data");
-                            listAlat.clear();
-                            if (dataArray != null) {
-                                for (int i = 0; i < dataArray.length(); i++) {
-                                    JSONObject item = dataArray.getJSONObject(i);
-                                    Alat alat = new Alat(
-                                            item.getInt("id"),
-                                            item.getString("nama_alat"),
-                                            item.optString("deskripsi", ""),
-                                            item.optString("merk", ""),
-                                            item.optString("garansi", ""),
-                                            item.getInt("tahun_beli"),
-                                            item.getInt("jumlah_unit"),
-                                            item.optString("kondisi", "Baik"),
-                                            item.optString("lokasi", "Lab Utama"),
-                                            item.getString("foto_alat"),
-                                            item.optString("foto_url", ApiConfig.URL_UPLOADS + item.getString("foto_alat"))
-                                    );
-                                    listAlat.add(alat);
-                                }
-                            }
-                            adapter.updateData(listAlat);
-                            updateDashboardStats();
-                            checkEmptyState();
-                        } else {
-                            Toast.makeText(MainActivity.this, jsonObject.optString("message", "Gagal memuat data"), Toast.LENGTH_SHORT).show();
-                            checkEmptyState();
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(MainActivity.this, "Respons server bukan JSON valid", Toast.LENGTH_SHORT).show();
-                        checkEmptyState();
-                    }
-                },
-                error -> {
-                    progressBar.setVisibility(View.GONE);
-                    swipeRefresh.setRefreshing(false);
-                    Toast.makeText(MainActivity.this, getString(R.string.toast_koneksi_gagal), Toast.LENGTH_LONG).show();
-                    checkEmptyState();
-                }
-        );
-
-        RequestQueue queue = Volley.newRequestQueue(this);
-        queue.add(stringRequest);
+        // TODO (Orang 2): 1. Buat StringRequest (Volley GET) ke ApiConfig.URL_READ
+        // TODO (Orang 2): 2. Parsing JSON Array menjadi objek List<Alat>
+        // TODO (Orang 2): 3. Masukkan ke dalam listAlat dan panggil adapter.updateData(listAlat)
+        // TODO (Orang 2): 4. Jangan lupa panggil updateDashboardStats() dan checkEmptyState()
+        
+        // Hapus kode di bawah ini jika TODO di atas sudah dikerjakan
+        progressBar.setVisibility(View.GONE);
+        swipeRefresh.setRefreshing(false);
+        Toast.makeText(this, "Tugas Orang 2: Menampilkan Data RecyclerView dari JSON PHP", Toast.LENGTH_LONG).show();
+        checkEmptyState();
     }
 
     private void updateDashboardStats() {
@@ -274,40 +233,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void deleteAlat(int id) {
-        progressBar.setVisibility(View.VISIBLE);
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, ApiConfig.URL_DELETE,
-                response -> {
-                    progressBar.setVisibility(View.GONE);
-                    try {
-                        JSONObject jsonObject = new JSONObject(response);
-                        boolean success = jsonObject.optBoolean("success", false);
-                        String message = jsonObject.optString("message", "Gagal menghapus data");
+        // TODO (Orang 4): 1. Buat StringRequest (Volley POST) ke ApiConfig.URL_DELETE
+        // TODO (Orang 4): 2. Kirim Parameter "id"
+        // TODO (Orang 4): 3. Panggil fungsi loadAlatData() jika response success
 
-                        if (success) {
-                            Toast.makeText(MainActivity.this, getString(R.string.toast_hapus_sukses), Toast.LENGTH_SHORT).show();
-                            loadAlatData();
-                        } else {
-                            Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show();
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(MainActivity.this, "Terjadi kesalahan pada server", Toast.LENGTH_SHORT).show();
-                    }
-                },
-                error -> {
-                    progressBar.setVisibility(View.GONE);
-                    Toast.makeText(MainActivity.this, getString(R.string.toast_koneksi_gagal), Toast.LENGTH_LONG).show();
-                }
-        ) {
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("id", String.valueOf(id));
-                return params;
-            }
-        };
-
-        RequestQueue queue = Volley.newRequestQueue(this);
-        queue.add(stringRequest);
+        Toast.makeText(this, "Fitur Hapus belum diimplementasi (Tugas Orang 4)", Toast.LENGTH_SHORT).show();
     }
 
     @Override

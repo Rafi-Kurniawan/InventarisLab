@@ -62,62 +62,12 @@ public class LoginActivity extends AppCompatActivity {
         String username = etUsername.getText() != null ? etUsername.getText().toString().trim() : "";
         String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
 
-        boolean isValid = true;
+        // TODO (Orang 1): 1. Buat validasi jika username / password kosong
+        // TODO (Orang 1): 2. Buat StringRequest (Volley POST) ke ApiConfig.URL_LOGIN
+        // TODO (Orang 1): 3. Jika success == true, simpan data ke session (session.createLoginSession)
+        // TODO (Orang 1): 4. Pindah ke MainActivity menggunakan Intent
 
-        if (username.isEmpty()) {
-            tilUsername.setError("Username tidak boleh kosong");
-            isValid = false;
-        }
-        if (password.isEmpty()) {
-            tilPassword.setError("Password tidak boleh kosong");
-            isValid = false;
-        }
-
-        if (!isValid) return;
-
-        setLoadingState(true);
-
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, ApiConfig.URL_LOGIN,
-                response -> {
-                    setLoadingState(false);
-                    try {
-                        JSONObject jsonObject = new JSONObject(response);
-                        boolean success = jsonObject.optBoolean("success", false);
-                        String message = jsonObject.optString("message", "Terjadi kesalahan");
-
-                        if (success) {
-                            JSONObject data = jsonObject.optJSONObject("data");
-                            String namaLengkap = data != null ? data.optString("nama_lengkap", "Admin") : "Admin";
-
-                            // Simpan ke SharedPreferences (Remember Me)
-                            session.createLoginSession(username, namaLengkap);
-
-                            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(this, MainActivity.class));
-                            finish();
-                        } else {
-                            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(this, "Respons server bukan JSON valid", Toast.LENGTH_SHORT).show();
-                    }
-                },
-                error -> {
-                    setLoadingState(false);
-                    Toast.makeText(this, getString(R.string.toast_koneksi_gagal), Toast.LENGTH_LONG).show();
-                }
-        ) {
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("username", username);
-                params.put("password", password);
-                return params;
-            }
-        };
-
-        RequestQueue queue = Volley.newRequestQueue(this);
-        queue.add(stringRequest);
+        Toast.makeText(this, "Fitur Login belum diimplementasi (Tugas Orang 1)", Toast.LENGTH_SHORT).show();
     }
 
     private void setLoadingState(boolean isLoading) {

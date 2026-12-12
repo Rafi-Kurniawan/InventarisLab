@@ -255,131 +255,18 @@ public class FormActivity extends AppCompatActivity {
         tilJumlah.setError(null);
 
         String namaStr = etNama.getText() != null ? etNama.getText().toString().trim() : "";
-        String deskripsiStr = etDeskripsi.getText() != null ? etDeskripsi.getText().toString().trim() : "";
-        String merkStr = etMerk.getText() != null ? etMerk.getText().toString().trim() : "";
-        String garansiStr = etGaransi.getText() != null ? etGaransi.getText().toString().trim() : "";
         String tahunStr = etTahun.getText() != null ? etTahun.getText().toString().trim() : "";
         String jumlahStr = etJumlah.getText() != null ? etJumlah.getText().toString().trim() : "";
         String kondisiStr = actvKondisi.getText() != null ? actvKondisi.getText().toString().trim() : "Baik";
         String lokasiStr = actvLokasi.getText() != null ? actvLokasi.getText().toString().trim() : "Lab Utama";
 
-        boolean isValid = true;
-        int currentYear = Calendar.getInstance().get(Calendar.YEAR);
-
-        if (namaStr.length() < 3 || namaStr.length() > 100) {
-            tilNama.setError("Nama alat wajib diisi (min. 3 karakter)");
-            isValid = false;
-        }
-
-        int tahunBeli = 0;
-        try {
-            tahunBeli = Integer.parseInt(tahunStr);
-            if (tahunBeli < 1990 || tahunBeli > currentYear) {
-                tilTahun.setError("Tahun beli harus antara 1990 dan " + currentYear);
-                isValid = false;
-            }
-        } catch (NumberFormatException e) {
-            tilTahun.setError("Tahun beli harus berupa angka 4 digit");
-            isValid = false;
-        }
-
-        int jumlahUnit = -1;
-        try {
-            jumlahUnit = Integer.parseInt(jumlahStr);
-            if (jumlahUnit < 0 || jumlahUnit > 9999) {
-                tilJumlah.setError("Jumlah unit harus angka 0 atau lebih");
-                isValid = false;
-            }
-        } catch (NumberFormatException e) {
-            tilJumlah.setError("Jumlah unit harus berupa angka");
-            isValid = false;
-        }
-
-        if (!isEditMode && selectedBitmap == null) {
-            Toast.makeText(this, "Silakan ambil atau pilih foto alat", Toast.LENGTH_SHORT).show();
-            isValid = false;
-        }
-
-        if (!isValid) return;
-
-        // Perform Upload Request
-        setLoadingState(true);
-
-        String url = isEditMode ? ApiConfig.URL_UPDATE : ApiConfig.URL_CREATE;
-
-        final String finalNama = namaStr;
-        final String finalDeskripsi = deskripsiStr;
-        final String finalMerk = merkStr;
-        final String finalGaransi = garansiStr;
-        final int finalTahun = tahunBeli;
-        final int finalJumlah = jumlahUnit;
-        final String finalKondisi = kondisiStr;
-        final String finalLokasi = lokasiStr;
-
-        VolleyMultipartRequest multipartRequest = new VolleyMultipartRequest(
-                Request.Method.POST,
-                url,
-                response -> {
-                    setLoadingState(false);
-                    try {
-                        String jsonString = new String(response.data);
-                        JSONObject jsonObject = new JSONObject(jsonString);
-                        boolean success = jsonObject.optBoolean("success", false);
-                        String message = jsonObject.optString("message", "Terjadi kesalahan");
-
-                        if (success) {
-                            String toastMsg = isEditMode ? getString(R.string.toast_update_sukses) : getString(R.string.toast_simpan_sukses);
-                            Toast.makeText(FormActivity.this, toastMsg, Toast.LENGTH_SHORT).show();
-                            setResult(RESULT_OK);
-                            finish();
-                        } else {
-                            Toast.makeText(FormActivity.this, message, Toast.LENGTH_LONG).show();
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(FormActivity.this, "Respons server bukan JSON valid", Toast.LENGTH_SHORT).show();
-                    }
-                },
-                error -> {
-                    setLoadingState(false);
-                    Toast.makeText(FormActivity.this, getString(R.string.toast_koneksi_gagal), Toast.LENGTH_LONG).show();
-                }
-        ) {
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                if (isEditMode && editAlat != null) {
-                    params.put("id", String.valueOf(editAlat.getId()));
-                }
-                params.put("nama_alat", finalNama);
-                params.put("deskripsi", finalDeskripsi);
-                params.put("merk", finalMerk);
-                params.put("garansi", finalGaransi);
-                params.put("tahun_beli", String.valueOf(finalTahun));
-                params.put("jumlah_unit", String.valueOf(finalJumlah));
-                params.put("kondisi", finalKondisi);
-                params.put("lokasi", finalLokasi);
-                return params;
-            }
-
-            @Override
-            protected Map<String, DataPart> getByteData() {
-                Map<String, DataPart> params = new HashMap<>();
-                if (selectedBitmap != null) {
-                    long imageName = System.currentTimeMillis();
-                    params.put("foto_alat", new DataPart("foto_" + imageName + ".jpg", getFileDataFromDrawable(selectedBitmap), "image/jpeg"));
-                }
-                return params;
-            }
-        };
-
-        multipartRequest.setRetryPolicy(new DefaultRetryPolicy(
-                30000,
-                0,
-                DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
-        ));
-
-        RequestQueue queue = Volley.newRequestQueue(this);
-        queue.add(multipartRequest);
+        // TODO (Orang 3): 1. Lakukan validasi semua form (tidak boleh kosong, format benar)
+        // TODO (Orang 3): 2. Cek apakah ini mode Edit atau Tambah (untuk set url API_CREATE atau API_UPDATE)
+        // TODO (Orang 3): 3. Buat instance VolleyMultipartRequest
+        // TODO (Orang 3): 4. Kirim teks melalui getParams()
+        // TODO (Orang 3): 5. Kirim foto melalui getByteData() menggunakan method getFileDataFromDrawable
+        
+        Toast.makeText(this, "Fitur Simpan/Upload belum diimplementasi (Tugas Orang 3)", Toast.LENGTH_SHORT).show();
     }
 
     private void setLoadingState(boolean isLoading) {
