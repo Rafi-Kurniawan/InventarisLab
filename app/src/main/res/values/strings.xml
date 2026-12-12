@@ -1,0 +1,77 @@
+<resources>
+    <string name="app_name">InventarisLab</string>
+    <string name="title_daftar_alat">Dashboard Aset</string>
+    <string name="title_tambah_alat">Tambah Alat Baru</string>
+    <string name="title_edit_alat">Edit Data Alat</string>
+    <string name="title_detail_alat">Detail Alat</string>
+
+    <!-- Login -->
+    <string name="login_title">Selamat Datang</string>
+    <string name="login_subtitle">Masuk untuk mengelola aset lab</string>
+    <string name="prompt_username">Username</string>
+    <string name="prompt_password">Password</string>
+    <string name="action_login">Masuk</string>
+    <string name="action_logout">Keluar</string>
+
+    <!-- Search & Filter -->
+    <string name="search_hint">Cari nama atau lokasi…</string>
+    <string name="filter_semua">Semua</string>
+    <string name="filter_tersedia">Tersedia</string>
+    <string name="filter_terbatas">Terbatas</string>
+    <string name="filter_habis">Habis</string>
+    <string name="empty_state_text">Belum ada data alat.\nTekan + untuk menambah.</string>
+    <string name="search_empty_text">Alat tidak ditemukan</string>
+
+    <!-- Form Labels & Hints -->
+    <string name="label_nama_alat">Nama Alat / Produk</string>
+    <string name="hint_nama_alat">Contoh: PC Desktop Core i7 / Mikroskop</string>
+    <string name="label_merk">Merek / Produsen</string>
+    <string name="hint_merk">Contoh: Asus, Lenovo, Nikon</string>
+    <string name="label_deskripsi">Deskripsi &amp; Spesifikasi</string>
+    <string name="hint_deskripsi">Spesifikasi lengkap, misal: RAM 16GB, SSD 512GB, Windows 11</string>
+    <string name="label_garansi">Masa Garansi</string>
+    <string name="hint_garansi">Contoh: 1 Tahun, Habis, atau Berlaku s/d 2026</string>
+    <string name="label_tahun_beli">Tahun Pembelian</string>
+    <string name="hint_tahun_beli">Contoh: 2021</string>
+    <string name="label_jumlah_unit">Jumlah Unit</string>
+    <string name="hint_jumlah_unit">Contoh: 5</string>
+    <string name="label_kondisi">Kondisi Alat</string>
+    <string name="label_lokasi">Lokasi Penyimpanan</string>
+
+    <string name="btn_ambil_foto">Ambil Foto</string>
+    <string name="btn_pilih_galeri">Pilih Galeri</string>
+    <string name="btn_simpan">Simpan Data</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_hapus">Hapus</string>
+
+    <!-- Detail Labels -->
+    <string name="label_status">Status Ketersediaan</string>
+    <string name="label_umur_alat">Umur Alat</string>
+    <string name="unit_suffix">Unit</string>
+    <string name="tahun_suffix">Tahun</string>
+
+    <!-- Errors & Dialogs -->
+    <string name="dialog_hapus_title">Hapus Data Alat</string>
+    <string name="dialog_hapus_message">Apakah Anda yakin ingin menghapus %s? Data dan foto akan dihapus permanen.</string>
+    <string name="dialog_batal">Batal</string>
+    <string name="toast_batal_foto">Pengambilan foto dibatalkan</string>
+    <string name="toast_simpan_sukses">Data alat berhasil disimpan</string>
+    <string name="toast_update_sukses">Data alat berhasil diperbarui</string>
+    <string name="toast_hapus_sukses">Data alat berhasil dihapus</string>
+    <string name="toast_koneksi_gagal">Tidak dapat terhubung ke server. Periksa koneksi &amp; XAMPP.</string>
+
+    <!-- Dropdown Arrays -->
+    <array name="kondisi_array">
+        <item>Baik</item>
+        <item>Rusak Ringan</item>
+        <item>Rusak Berat</item>
+    </array>
+
+    <array name="lokasi_array">
+        <item>Lab Komputer</item>
+        <item>Lab Elektronika</item>
+        <item>Lab Jaringan</item>
+        <item>Gudang Aset</item>
+        <item>Lemari Kaca</item>
+    </array>
+</resources>

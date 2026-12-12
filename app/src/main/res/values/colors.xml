@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Colors -->
+    <color name="primary">#1A237E</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="color_accent">#29B6F6</color>
+
+    <!-- UI Neutral Colors -->
+    <color name="background">#F5F7FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="divider">#BDBDBD</color>
+
+    <!-- Status Colors (PRD section 7 FR-06) -->
+    <color name="status_tersedia_bg">#E8F5E9</color>
+    <color name="status_tersedia_text">#2E7D32</color>
+
+    <color name="status_terbatas_bg">#FFF3E0</color>
+    <color name="status_terbatas_text">#EF6C00</color>
+
+    <color name="status_habis_bg">#FFEBEE</color>
+    <color name="status_habis_text">#C62828</color>
+</resources>
